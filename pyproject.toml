@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "datahandling"
+version = "0.2.0"
+description = "Library for reading spreadsheet-like files (CSV, XLSX) from bytes into pandas DataFrames."
+authors = [
+    { name = "Philipp C. Verpoort", email = "pcv@sortitionfoundation.org" }
+]
+license = "MIT"
+readme = "README.md"
+# No upper cap: Pyodide runs Python 3.12+ and micropip enforces this field.
+requires-python = ">=3.11"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pandas>=2.3.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "ruff>=0.16.5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/datahandling"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = ["D"]
+extend-select = ["E501"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "E501"]
